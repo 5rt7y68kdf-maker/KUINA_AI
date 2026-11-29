@@ -75,12 +75,12 @@ st.markdown("""
         line-height: 1.6;
     }
 
-    /* 👑 金枠＆グラデーション Stripe決済ボタン */
-    .stripe-button {
+    /* 👑 金枠＆グラデーション note決済ボタン */
+    .note-button {
         display: block;
         width: 100%;
         padding: 20px;
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        background: linear-gradient(135deg, #2cb696 0%, #008c72 100%);
         border: 2px solid #fef08a;
         color: #ffffff !important;
         text-align: center;
@@ -88,13 +88,13 @@ st.markdown("""
         font-size: 1.35rem;
         text-decoration: none;
         border-radius: 12px;
-        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4), 0 0 15px rgba(254, 240, 138, 0.3);
+        box-shadow: 0 6px 20px rgba(44, 182, 150, 0.4), 0 0 15px rgba(254, 240, 138, 0.3);
         transition: all 0.3s ease;
         margin: 25px 0;
     }
-    .stripe-button:hover {
+    .note-button:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6), 0 0 20px rgba(254, 240, 138, 0.5);
+        box-shadow: 0 8px 25px rgba(44, 182, 150, 0.6), 0 0 20px rgba(254, 240, 138, 0.5);
     }
 
     /* 👑 金枠付き LINEボタン */
@@ -199,25 +199,27 @@ st.markdown(f'<a href="{FREE_LINE_OC_LINK}" target="_blank" class="line-button">
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# 6. 有料会員入会案内＆Stripe決済
-st.markdown("### 💳 有料会員サロン（当サイト内で閲覧完結）")
+# 6. 有料会員入会案内＆note決済
+st.markdown("### 💳 有料会員サロン（noteメンバーシップ決済）")
 st.markdown("## **月額会員プラン：1,980円 / 月（税込）**")
-st.caption("※Stripe決済完了後の画面に「会員専用パスワード」が表示されます。下部の専用ログインエリアに入力することで、KUINA AI重賞フル解析および限定コラムを全編閲覧いただけます。")
+st.caption("※noteメンバーシップ（または有料記事）での決済完了後、限定エリアに「Web会員専用パスワード」が表示されます。下部のログインエリアに入力することで、KUINA AI重賞フル解析および限定コラムを閲覧いただけます。")
 
-STRIPE_PAYMENT_LINK = "https://buy.stripe.com/00w3cvelM35sahn9Er0sU00"
-st.markdown(f'<a href="{STRIPE_PAYMENT_LINK}" target="_blank" class="stripe-button">⚡ 今すぐ有料会員になる（Stripe月額1,980円決済）</a>', unsafe_allow_html=True)
+# noteのURLを設定（作成したnoteのメンバーシップURLに差し替えてください）
+NOTE_PAYMENT_LINK = "https://note.com/"  # ← ご自身のnoteURLをここに貼り付けてください
+st.markdown(f'<a href="{NOTE_PAYMENT_LINK}" target="_blank" class="note-button">⚡ 今すぐ有料会員になる（noteで月額1,980円決済）</a>', unsafe_allow_html=True)
 
-with st.expander("❓ クレジットカードをお持ちでない方のお支払い方法について"):
+with st.expander("❓ noteでの決済方法・お支払いについて"):
     st.markdown("""
-    当サロンの決済（Stripe）では、クレジットカードのほか以下がご利用いただけます。
-    * **Apple Pay / Google Pay**：スマホに登録された決済手段でワンタップ支払い。
-    * **デビットカード**：各銀行のデビットカード（Visa/JCB等）がそのまま利用可能。
-    * **プリペイドカード**：「バンドルカード」や「Kyash」などの即時発行プリペイドカードも対応。
+    noteでの決済では、以下の多彩な支払い方法がご利用いただけます。
+    * **クレジットカード**（Visa / Mastercard / JCB / AMEX / Diners）
+    * **キャリア決済**（docomo / au / SoftBank）
+    * **PayPay決済**
+    * **デビットカード / プリペイドカード**
     """)
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# 7. 無料公開：コラムの目次案内（全5回対応）
+# 7. 無料公開：コラムの目次案内
 st.markdown("### 📖 会員限定 競身上達コラム（目次一覧）")
 st.write("有料会員エリアでは、競馬初心者から勝ち組へステップアップするための**全5回・完全版コラム**を掲載・更新しています。")
 
@@ -271,7 +273,7 @@ st.info("💡 各コラムの全編本文は、以下の「有料会員専用エ
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# 8. 🏇 コース別データ＆騎手相性ガイド（検索・自動読み込み）
+# 8. 🏇 コース別データ＆騎手相性ガイド
 st.markdown("### 🏇 全国コース別攻略 ＆ 騎手相性データ分析")
 st.write("会場・馬場・距離を選択すると、リポジトリにアップロードされたCSVから**該当コースの「得意騎手データ」**を自動検出して表示します。")
 
@@ -283,7 +285,6 @@ with col_t:
 with col_d_sel:
     dist_sel = st.selectbox("距離区分", ["～1300", "1400～1600", "1700～2000", "2100～2400", "2500～"])
 
-# CSVファイルの動的検索処理
 csv_filename = f"{venue_sel}{track_sel}{dist_sel}騎手.csv"
 possible_csv_paths = [
     f"/workspace/knowledge/{csv_filename}",
@@ -302,22 +303,18 @@ for p in possible_csv_paths:
 
 if jockey_df is not None:
     st.success(f"📊 【データ連携完了】{venue_sel}{track_sel}{dist_sel}m の騎手成績データを抽出しました！")
-    
     try:
         df_display = jockey_df.copy()
         df_display['複勝率_num'] = df_display['複勝率'].astype(str).str.rstrip('%').apply(pd.to_numeric, errors='coerce')
         df_display['勝率_num'] = df_display['勝率'].astype(str).str.rstrip('%').apply(pd.to_numeric, errors='coerce')
-        df_display['騎乗数'] = df_display['着別度数'].astype(str).str.split('/').str[1].str.strip().apply(pd.to_numeric, errors='coerce').fillna(0)
+        df_display['騎乗数'] = df_display['着別度数'].astype(str).str.split('/').str.str.strip().apply(pd.to_numeric, errors='coerce').fillna(0)
         
-        # 騎乗数10回以上のTOP5騎手
         top5_df = df_display[df_display['騎乗数'] >= 10].sort_values(by='複勝率_num', ascending=False).head(5)
         
         st.markdown(f"#### 🏆 {venue_sel}{track_sel}{dist_sel}m 複勝率TOP5騎手ランキング")
-        
         cols_to_show = ['順位', '騎手', '着別度数', '勝率', '連対率', '複勝率', '単勝回収値', '複勝回収値']
         existing_cols = [c for c in cols_to_show if c in top5_df.columns]
         st.dataframe(top5_df[existing_cols], use_container_width=True, hide_index=True)
-        
     except Exception as e:
         st.dataframe(jockey_df.head(10), use_container_width=True)
 else:
@@ -325,13 +322,11 @@ else:
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# 9. 有料会員専用エリア（パスワード認証・サイト完結）
+# 9. 有料会員専用エリア
 st.markdown("### 🔒【有料会員専用エリア】AI解析データ ＆ 限定コラム")
 
-if 'member_pass' not in st.session_state:
-    st.session_state.member_pass = "kuina2026"
-if 'ai_text' not in st.session_state:
-    st.session_state.ai_text = """💎【KUINA AI 厳選レース解析】 2026-11-22 【京都】 11R マイルCS G1 [芝1600m] (18頭立) (良)
+AI_SAVED_FILE = "ai_data.txt"
+default_sample_text = """💎【KUINA AI 厳選レース解析】 2026-11-22 【京都】 11R マイルCS G1 [芝1600m] (18頭立) (良)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 【AI推奨予想印】
 🥇 ◎ 4枠8番 ロデオドライブ (AIスコア: 107.0pt)
@@ -382,7 +377,20 @@ if 'ai_text' not in st.session_state:
 
 ※馬券の購入はご自身の責任のもとお楽しみください。"""
 
-user_input_pass = st.text_input("🔑 Stripe決済後に表示された「会員用パスワード」を入力してください", type="password")
+if 'ai_text' not in st.session_state:
+    if os.path.exists(AI_SAVED_FILE):
+        try:
+            with open(AI_SAVED_FILE, "r", encoding="utf-8") as f:
+                st.session_state.ai_text = f.read()
+        except:
+            st.session_state.ai_text = default_sample_text
+    else:
+        st.session_state.ai_text = default_sample_text
+
+if 'member_pass' not in st.session_state:
+    st.session_state.member_pass = "kuina2026"
+
+user_input_pass = st.text_input("🔑 note決済後に表示された「会員用パスワード」を入力してください", type="password")
 
 if user_input_pass == st.session_state.member_pass:
     st.success("🔓 会員認証成功！限定解析データおよび会員限定コラムを表示しています。")
@@ -399,7 +407,6 @@ if user_input_pass == st.session_state.member_pass:
     with st.expander("📖 【第1回】トリガミを防ぐ「効率的な資金配分」の黄金比", expanded=True):
         st.markdown("""
         競馬で長期的に勝ち越すための最大のコツは、**「当てること」以上に「不的中時の資金を無駄に減らさず、本線でしっかり回収すること」**です。
-        
         * **合成オッズ2.0倍以上を必ずキープする**: 買い目全体の平均オッズを意識し、トリガミ（当たってもマイナス）を防止。
         * **資金の傾斜配分**: 期待値の高い「本線」に資金の6〜7割を投入し、高配当狙いの「穴目」は少額でカバー。
         * **見切る勇気**: AI指数・適正オッズを下回った買い目は勇気を持って切ることで、回収率を飛躍的に高められます。
@@ -408,7 +415,6 @@ if user_input_pass == st.session_state.member_pass:
     with st.expander("📖 【第2回】全国競馬場・コース別の枠順＆バイアス攻略ガイド"):
         st.markdown("""
         コースごとの「有利・不利」を事前に把握しておくことで、馬券の精度は劇的に上がります。
-        
         * **東京芝1600m**: 枠順による有利不利は少ないが、直線が長いため上り3Fの速さが最重要。
         * **中山芝2000m**: 1コーナーまでの距離が短いため、**内枠（1〜3枠）の逃げ・先行馬**が圧倒的有利。
         * **阪神ダート1400m**: 芝スタートのため、**外枠（7〜8枠）**の方が芝を長く走れてスピードに乗りやすい。
@@ -417,7 +423,6 @@ if user_input_pass == st.session_state.member_pass:
     with st.expander("📖 【第3回】データから導く「激走穴馬」の抽出テクニック"):
         st.markdown("""
         単勝人気にとらわれず、PCデータから「潜んだ実力馬」を見つけ出すポイントです。
-        
         * **前走の距離短縮・延長による一変**: 得意距離に戻ったレースでの巻き返し。
         * **トラックバイアス（馬場傾向）の逆行**: 前走不利な大外を回された馬の内枠替わり。
         * **コース得意騎手への乗り替わり**: 勝率・複勝率が極端に高い騎手への手戻り。
@@ -426,7 +431,6 @@ if user_input_pass == st.session_state.member_pass:
     with st.expander("📖 【第4回】パドック・気配で見抜く「危険な人気馬」の見分け方"):
         st.markdown("""
         人気が集まりながらも飛ばしやすい過剰人気馬を排除し、回収率を高めるテクニックです。
-        
         * **馬体重の極端な増減**: ＋10kg以上の太め残りや、輸送減りによる激減（-10kg以上）は能力を発揮しにくい危険信号。
         * **パドックでの踏み込みと発汗**: チャカチャカして入れ込んでいる馬や、首を極端に振って集中を欠く人気馬は消し判断。
         * **AIデータ数値との剥離**: 単勝1〜2番人気でも、KUINA AIの6ファクター数値が著しく低い馬は期待値不足としてカット。
@@ -435,27 +439,31 @@ if user_input_pass == st.session_state.member_pass:
     with st.expander("📖 【第5回】騎手×コース相性データから狙う勝負レース選定法"):
         st.markdown("""
         騎手（鞍上）のコース得意・不得意を数値化し、軸馬の信頼度を高めるロジックです。
-        
         * **コースマスター騎手の狙い撃ち**: 当コースでの複勝率50%超・単勝率20%超の騎手（例：モレイラ騎手、川田騎手等）が上位人気の馬に乗った際の軸順位繰り上げ。
         * **トップジョッキーへの手戻り乗り替わり**: 前走不調だった馬が、当コース好相性のトップ騎手に乗り替わったタイミングの急激な一変。
         * **展開・仕掛け処の精度**: 直線が短いコース（中山・小倉等）で早期仕掛けが得意な騎手と、先行力のある馬の組み合わせを重視。
         """)
 
 else:
-    st.info("🔒 会員用パスワードを入力すると、ここに「KUINA AI 重賞フル解析データ」および「限定コラム（全編）」が表示されます。")
+    st.info("🔒 note決済後に案内されるパスワードを入力すると、ここに「KUINA AI 重賞フル解析データ」および「限定コラム（全編）」が表示されます。")
 
 st.markdown("<br>", unsafe_allow_html=True)
 
 # 10. 運営者専用エリア
 with st.expander("⚙️ 運営者専用：KUINA AI テキスト更新・パスワード設定"):
-    st.write("PCで生成されたKUINA AIの解析テキストの更新や、会員用パスワードの設定ができます。")
+    st.write("PCで生成されたKUINA AIの解析テキストを下に貼り付け、「🚀 サイトの情報を更新する」を押すと即座に会員ページへ反映されます。")
     new_pass = st.text_input("会員用パスワードの設定", value=st.session_state.member_pass)
     input_text = st.text_area("KUINA AI出力テキスト全貼り付け", value=st.session_state.ai_text, height=200)
     
     if st.button("🚀 サイトの情報を更新する", type="primary"):
         st.session_state.member_pass = new_pass
         st.session_state.ai_text = input_text
-        st.success("予想データおよび会員パスワードを更新しました！")
+        try:
+            with open(AI_SAVED_FILE, "w", encoding="utf-8") as f:
+                f.write(input_text)
+        except Exception as e:
+            pass
+        st.success("予想データおよび会員パスワードを更新保存しました！")
         st.rerun()
 
 st.markdown("<br>", unsafe_allow_html=True)
@@ -471,8 +479,8 @@ with st.expander("⚖️ 免責事項・特定商取引法に基づく表記"):
     - **運営責任者**: [代表者氏名]  
     - **所在地**: [請求があった場合に遅滞なく開示します]  
     - **連絡先メールアドレス**: [お問い合わせ用メールアドレス]  
-    - **販売価格**: 月額 1,980円（税込）  
-    - **お支払い方法**: クレジットカード決済（Stripe / Apple Pay / Google Pay / デビットカード / プリペイドカード）  
-    - **役務の提供時期**: Stripeでの決済完了後, 即時（会員パスワードの発行による限定ページの閲覧権限）  
-    - **解約・返金について**: クレジットカード決済のマイページよりいつでも次回更新の停止（解約）が可能です。サービスの性質上、決済完了後の返金・日割り計算には応じかねます。
+    - **販売価格**: 月額 1,980円（税込） / 各有料コンテンツの販売価格に準拠  
+    - **お支払い方法**: note決済（クレジットカード / キャリア決済 / PayPay / デビットカード）  
+    - **役務の提供時期**: noteでの決済完了後、即時（会員パスワードの発行による限定ページの閲覧権限）  
+    - **解約・返金について**: noteのマイページよりいつでも次回更新の停止（解約）が可能です。サービスの性質上、決済完了後の返金には応じかねます。
     """)
