@@ -204,8 +204,8 @@ st.markdown("### 💳 有料会員サロン（noteメンバーシップ決済）
 st.markdown("## **月額会員プラン：1,980円 / 月（税込）**")
 st.caption("※noteメンバーシップ（または有料記事）での決済完了後、限定エリアに「Web会員専用パスワード」が表示されます。下部のログインエリアに入力することで、KUINA AI重賞フル解析および限定コラムを閲覧いただけます。")
 
-# noteのURLを設定（作成したnoteのメンバーシップURLに差し替えてください）
-NOTE_PAYMENT_LINK = "https://note.com/"  # ← ご自身のnoteURLをここに貼り付けてください
+# 設定いただいたnoteのURL
+NOTE_PAYMENT_LINK = "https://note.com/maito_keiba"
 st.markdown(f'<a href="{NOTE_PAYMENT_LINK}" target="_blank" class="note-button">⚡ 今すぐ有料会員になる（noteで月額1,980円決済）</a>', unsafe_allow_html=True)
 
 with st.expander("❓ noteでの決済方法・お支払いについて"):
@@ -445,7 +445,7 @@ if user_input_pass == st.session_state.member_pass:
         """)
 
 else:
-    st.info("🔒 note決済後に案内されるパスワードを入力すると、ここに「KUINA AI 重賞フル解析データ」および「限定コラム（全編）」が表示されます。")
+    st.info("🔒 note決済後に表示されるパスワードを入力すると、ここに「KUINA AI 重賞フル解析データ」および「限定コラム（全編）」が表示されます。")
 
 st.markdown("<br>", unsafe_allow_html=True)
 
